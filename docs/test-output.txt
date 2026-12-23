@@ -1,0 +1,55 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: new profile
+PASS: locked region access
+PASS: weapon cannot be purchased without gold
+PASS: insufficient shards block upgrade
+PASS: weapon acquisition spends correct gold
+PASS: owned weapon equips without repeat payment
+PASS: armor grants HP
+PASS: rune attunement affects damage and balance
+PASS: combat reward and multi-level XP
+PASS: claim blocked until contract complete
+PASS: completed contract claim
+PASS: contract duplicate claim blocked
+PASS: wave unlock tracks highest cleared wave
+PASS: wave progress never rolls backward
+PASS: zone unlock at required level
+PASS: write save file
+PASS: load valid profile
+PASS: JSON round-trip all progression
+PASS: atomic replacement of existing save
+PASS: malformed save rejected
+PASS: initial wave
+PASS: basic strike damages in-range enemy
+PASS: cooldown enforces rate limit
+PASS: out-of-range strike rejected
+PASS: energy gate prevents casting
+PASS: area rune spends energy
+PASS: dash movement and brief invulnerability
+PASS: dash cannot cross arena boundary
+PASS: enemy attack has telegraph
+PASS: telegraphed enemy attack causes damage
+PASS: last enemy triggers wave progression
+PASS: intermission spawns next wave
+PASS: every fourth wave creates a boss
+PASS: boss reward recorded
+PASS: player defeat halts combat
+PASS: defeat retry restores health
+PASS: mobile HUD and four rune controls constructed
+PASS: landscape logical viewport
+PASS: menu arsenal opens with content
+PASS: menu arsenal resumes combat
+PASS: menu runes opens with content
+PASS: menu runes resumes combat
+PASS: menu contracts opens with content
+PASS: menu contracts resumes combat
+PASS: menu travel opens with content
+PASS: menu travel resumes combat
+PASS: keyboard travel shortcut
+PASS: virtual joystick captures touch ID
+PASS: second touch casts while joystick remains active
+PASS: cast touch releases
+PASS: joystick releases
+PASS: defeat overlay
+RESULT: 52 checks, 0 failures

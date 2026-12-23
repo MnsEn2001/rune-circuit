@@ -1,0 +1,25 @@
+.godot/
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.tmp
+.DS_Store
+# Orqen cloud build exclusions
+.orqen/artifacts/
+.orqen/imports/
+apk/
+*.apk.sha256
+.gradle/
+.idea/
+local.properties
+.signing/
+*.bks
+*.p12
+*.pfx
+*.pk8
+*.pem
+*.key
+.env
+.env.*

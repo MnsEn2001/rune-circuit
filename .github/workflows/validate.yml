@@ -1,0 +1,35 @@
+name: Validate Godot source
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GODOT_VERSION: "4.8-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the matching Godot engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/$archive" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/$archive"
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP/godot"
+          mkdir -p "$RUNNER_TEMP/godot-bin"
+          install -m 755 "$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_linux.x86_64" "$RUNNER_TEMP/godot-bin/godot"
+          echo "$RUNNER_TEMP/godot-bin" >> "$GITHUB_PATH"
+      - name: Import source
+        run: godot --headless --editor --path . --quit
+      - name: Run profile, combat and UI tests
+        run: godot --headless --path . --script res://tests/test_suite.gd
+      - name: Launch smoke test
+        run: godot --headless --path . --quit-after 120
